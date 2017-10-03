@@ -1,6 +1,7 @@
 ## Entities
 Se muestra el diagrama de clases del paquete de entidades:
 
+![](APAW-ECP2-RaquelSerrano/docs/ECP-customer-order.png)
 
 Esta aplicación permitirá crear clientes y asociar sus pedidos correspondientes.
 
