@@ -38,20 +38,20 @@ Ejemplo: `POST /customers/{id}/orders {amount = 7}`
 ## Actualizar la dirección de un cliente `PATCH /customers/{id}`
 > Admite varias veces el mismo pedido pero no llamadas con id inválido.
 
-Ejemplo: `PATCH /customers/1 {address = Calle Madrid}`
+Ejemplo: `PATCH /customers/1 {address = Calle Madrid, orders = {1,date,8}}`
 
 |Entrada | Respuesta | Respuesta si id no existe id no entero|
 |:-------|:---------:|--------:|
 |`address: String`|`CREATED (201)`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"} Sin Address: `{"error"="CustomerAddressFieldInvalidException"}`|
 
-## Consultar todos los pedidos de un cliente `GET /customers/{id}/orders`
+## Consultar un pedido de un cliente `GET /customers/{id}/orders/{id}`
 > Admite todo menos id inválido
 
-Ejemplo: `GET /customers/1/orders`
+Ejemplo: `GET /customers/1/orders/2`
 
 |Parámetros | Respuesta | Respuesta si id no existe id no entero|
 |:-------|:---------:|--------:|
-|---|`OK (200) {"id":1,"name":"Paco", "address":"Calle Francia", "date":"Calendar", "orders":[{1,3},{2,8}]}`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"}|
+|---|`OK (200) {"id":"2", "date":"Calendar", "amount":"7"}`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"}|
 
 ## Borrar un cliente `DELETE /customers/{id}`
 
