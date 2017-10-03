@@ -26,10 +26,10 @@ Ejemplo: `GET /customers/1`
 |:-------|:---------:|--------:|
 |---|`OK (200) {"id":1,"name":"Paco", "address":"Calle Francia", "date":"Calendar"}`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"}|
 
-## Crear un nuevo pedido del cliente `POST /customers/{id}/orders`
+## Crear un nuevo pedido del cliente `POST /orders`
 > Admite varias veces el mismo pedido pero no llamadas con id inválido.
 
-Ejemplo: `POST /customers/{id}/orders {amount = 7}`
+Ejemplo: `POST /orders {amount = 7}`
 
 |Entrada | Respuesta | Respuesta si id no existe id no entero|
 |:-------|:---------:|--------:|
