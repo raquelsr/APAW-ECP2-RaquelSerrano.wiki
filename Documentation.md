@@ -15,3 +15,14 @@ Ejemplo: `POST /customers {name="Juan", address="Calle Francia"}`
 |Entrada | Respuesta | Respuesta sin campos|
 |:-------|:---------:|--------:|
 |`name: String; address: String`|`CREATED (201)`|`BAD REQUEST (400)` Sin Name: `{"error"="CustomerNameFieldInvalidException"}` Sin Address: `{"error"="CustomerAddressFieldInvalidException"}`|
+
+
+## Consultar un cliente `GET /customers/{id}`
+> Admite varias veces el mismo cliente pero no llamadas con nombre o dirección vacíos.
+
+Ejemplo: `GET /customers/1`
+
+|Parámetros | Respuesta | Respuesta si id no existe id no entero|
+|:-------|:---------:|--------:|
+|---|`OK (200) {"id":1,"name":"Paco", "address":"Calle Francia", "date":"Calendar"}`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"}
+{"error":"RequestInvalidException"}|
