@@ -8,23 +8,24 @@ Esta aplicación permitirá crear clientes y asociar sus pedidos correspondiente
 # API REST
 
 ## Crear un nuevo cliente `POST /customers`
-> Admite varias veces el mismo cliente pero no llamadas con nombre o dirección vacíos.
+> Admite varias veces el mismo cliente pero no llamadas con el cuerpo vacío o nulo.
+> Se permiten hacer dos tipos de peticiones diferentes según el cuerpo de la petición, la diferencia es que puede incluirse pedidos para añadirlos al cliente o no.
 
-Ejemplo: `POST /customers {name="Juan", address="Calle Francia"}`
+Ejemplo sin pedido: `POST /customers {Juan:Calle Francia}`
+Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}` (Añade el pedido con _id_ 1 al cliente)
 
-|Entrada | Respuesta | Respuesta sin campos|
+|Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`name: String; address: String`|`CREATED (201)`|`BAD REQUEST (400)` Sin Name: `{"error"="CustomerNameFieldInvalidException"}` Sin Address: `{"error"="CustomerAddressFieldInvalidException"}`|
+|`name: String; address: String; orderId: Int`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición: `{"error"="BodyEmptyException"}` ;  _orderId_ no existe: `{"error"="OrderIdNotFoundException"}` ; Valores erróneos: `{"error"="CustomerInvalidException}` ; |
 
 
 ## Consultar un cliente `GET /customers/{id}`
-> Admite varias veces el mismo cliente pero no llamadas con nombre o dirección vacíos.
 
-Ejemplo: `GET /customers/1`
+Ejemplo: `GET /customers/1` >Devuelve la información del cliente con _id_ 1
 
-|Parámetros | Respuesta | Respuesta si id no existe id no entero|
+|Parámetros | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`OK (200) {"id":1,"name":"Paco", "address":"Calle Francia", "date":"Calendar"}`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"}|
+|---|`OK (200) {"id":1,"name":"Paco","address":"Calle Francia"}`|`BAD REQUEST (400)`  _id_ no existe {"error":"CustomerIdNotFoundException"} ; _id_ no válido{"error":"CustomerIdInvalidException"}|
 
 ## Crear un nuevo pedido del cliente `POST /orders`
 > Admite varias veces el mismo pedido pero no llamadas con id inválido.
