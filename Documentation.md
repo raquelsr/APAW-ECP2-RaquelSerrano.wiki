@@ -47,27 +47,26 @@ Ejemplo: `GET /orders`
 |---|`(200 OK) [{"id":1,"amount":"7"}, {"id":2,"amount":"8"}]`| --- |
 
 ## Actualizar la dirección de un cliente `PATCH /customers/{id}`
-> Admite varias veces el mismo pedido pero no llamadas con id inválido.
 
-Ejemplo: `PATCH /customers/1 {address = Calle Madrid, orders = {1,date,8}}`
+Ejemplo: `PATCH /customers/1 {Calle Madrid}`
 
-|Entrada | Respuesta | Respuesta si id no existe id no entero|
+|Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`address: String`|`CREATED (201)`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"} Sin Address: `{"error"="CustomerAddressFieldInvalidException"}`|
+|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no existe `{"error":"CustomerIdNotFoundException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"}|
 
-## Consultar un pedido de un cliente `GET /customers/{id}/orders/{id}`
-> Admite todo menos id inválido
+## Consultar los pedidos de un cliente `GET /customers/{id}/orders`
 
-Ejemplo: `GET /customers/1/orders/2`
+Ejemplo: `GET /customers/1/orders`
+> Obtener la lista de pedidos de un determinado cliente, se muestra en la respuesta el identificador de los pedidos.
 
-|Parámetros | Respuesta | Respuesta si id no existe id no entero|
+|Parámetros | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`OK (200) {"id":"2", "date":"Calendar", "amount":"7"}`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"}|
+|---|`OK (200) {"id":1,"name":"Juan","pedidos":[1]}`|`BAD REQUEST (400)` Si _id_ no existe {"error":"CustomerIdNotFoundException"}|
 
 ## Borrar un cliente `DELETE /customers/{id}`
 
 Ejemplo: `DELETE /customers/1`
 
-|Entrada | Respuesta | Respuesta si id no existe id no entero|
+|Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`OK (200)`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"}|
+|---|`NO_CONTENT (204)`|`BAD REQUEST (400)` Si _id_ no es válido `{"error":"CustomerIdInvalidException"}`|
