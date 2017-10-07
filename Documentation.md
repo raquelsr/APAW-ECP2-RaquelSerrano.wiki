@@ -12,6 +12,7 @@ Esta aplicación permitirá crear clientes y asociar sus pedidos correspondiente
 > Se permiten hacer dos tipos de peticiones diferentes según el cuerpo de la petición, la diferencia es que puede incluirse pedidos para añadirlos al cliente o no.
 
 Ejemplo sin pedido: `POST /customers {Juan:Calle Francia}`
+
 Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}` (Añade el pedido con _id_ 1 al cliente)
 
 |Entrada | Respuesta | Respuestas erróneas|
@@ -21,20 +22,29 @@ Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}` (Añade el pedido c
 
 ## Consultar un cliente `GET /customers/{id}`
 
-Ejemplo: `GET /customers/1` >Devuelve la información del cliente con _id_ 1
+Ejemplo: `GET /customers/1` 
+> Devuelve la información del cliente con _id_ 1
 
 |Parámetros | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`OK (200) {"id":1,"name":"Paco","address":"Calle Francia"}`|`BAD REQUEST (400)`  _id_ no existe {"error":"CustomerIdNotFoundException"} ; _id_ no válido{"error":"CustomerIdInvalidException"}|
+|---|`OK (200) {"id":1,"name":"Paco","address":"Calle Francia"}`|`BAD REQUEST (400)`  _id_ no existe `{"error":"CustomerIdNotFoundException"}` ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
 
-## Crear un nuevo pedido del cliente `POST /orders`
-> Admite varias veces el mismo pedido pero no llamadas con id inválido.
+## Crear un nuevo pedido `POST /orders`
+> Admite varias veces el mismo pedido pero no llamadas con el cuerpo vacío o nulo.
 
-Ejemplo: `POST /orders {amount = 7}`
+Ejemplo: `POST /orders {7}`
 
-|Entrada | Respuesta | Respuesta si id no existe id no entero|
+|Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`amount: BigDecimal`|`CREATED (201)`|`BAD REQUEST (400)` {"error":"CustomerIdNotFoundException"} {"error":"RequestInvalidException"}|
+|`amount: BigDecimal`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición `{"error"="BodyEmptyException"}` ; _amount_ negativo o inválido `{"error":"OrderInvalidException"}`|
+
+## Consultar la lista de todos los pedidos `GET /orders`
+
+Ejemplo: `GET /orders`
+
+|Entrada | Respuesta | Respuestas erróneas|
+|:-------|:---------:|--------:|
+|---|`(200 OK) [{"id":1,"amount":"7"}, {"id":2,"amount":"8"}]`| --- |
 
 ## Actualizar la dirección de un cliente `PATCH /customers/{id}`
 > Admite varias veces el mismo pedido pero no llamadas con id inválido.
