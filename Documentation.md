@@ -13,11 +13,11 @@ Esta aplicación permitirá crear clientes y asociar sus pedidos correspondiente
 
 Ejemplo sin pedido: `POST /customers {Juan:Calle Francia}`
 
-Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}` (Añade el pedido con _id_ 1 al cliente)
+Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}` > (Añade el pedido con _id_ 1 al cliente)
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`name: String; address: String; orderId: Int`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición: `{"error"="BodyEmptyException"}` ;  _orderId_ no existe: `{"error"="OrderIdNotFoundException"}` ; Valores erróneos: `{"error"="CustomerInvalidException}` ; |
+|`name: String; address: String; (Optional) orderId: Int`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición: `{"error"="BodyEmptyException"}` ;  _orderId_ no existe: `{"error"="OrderIdNotFoundException"}` ; Valores erróneos: `{"error"="CustomerInvalidException}` ; |
 
 
 ## Consultar un cliente `GET /customers/{id}`
@@ -36,23 +36,25 @@ Ejemplo: `POST /orders {7}`
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`amount: BigDecimal`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición `{"error"="BodyEmptyException"}` ; _amount_ negativo o inválido `{"error":"OrderInvalidException"}`|
+|`amount: BigDecimal`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición `{"error"="BodyEmptyException"}` ; _amount_ no válido `{"error":"OrderInvalidException"}`|
 
 ## Consultar la lista de todos los pedidos `GET /orders`
 
 Ejemplo: `GET /orders`
+> Consulta de todos los pedidos.
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
 |---|`(200 OK) [{"id":1,"amount":"7"}, {"id":2,"amount":"8"}]`| --- |
 
-## Actualizar la dirección de un cliente `PATCH /customers/{id}`
+## Actualiza parcialmente la información de un cliente `PATCH /customers/{id}`
 
 Ejemplo: `PATCH /customers/1 {Calle Madrid}`
+> Actualiza la dirección de un cliente.
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no existe `{"error":"CustomerIdNotFoundException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"}|
+|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no existe `{"error":"CustomerIdNotFoundException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"} ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
 
 ## Consultar los pedidos de un cliente `GET /customers/{id}/orders`
 
@@ -61,7 +63,7 @@ Ejemplo: `GET /customers/1/orders`
 
 |Parámetros | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`OK (200) {"id":1,"name":"Juan","pedidos":[1]}`|`BAD REQUEST (400)` Si _id_ no existe {"error":"CustomerIdNotFoundException"}|
+|---|`OK (200) {"pedidos":[1,2,4]}`|`BAD REQUEST (400)` _id_ no existe {"error":"CustomerIdNotFoundException"} ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
 
 ## Borrar un cliente `DELETE /customers/{id}`
 
@@ -69,4 +71,4 @@ Ejemplo: `DELETE /customers/1`
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`NO_CONTENT (204)`|`BAD REQUEST (400)` Si _id_ no es válido `{"error":"CustomerIdInvalidException"}`|
+|---|`NO_CONTENT (204)`|`BAD REQUEST (400)` _id_ no existe {"error":"CustomerIdNotFoundException"} ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
