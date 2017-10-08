@@ -48,7 +48,7 @@ Ejemplo: `GET /orders`
 |:-------|:---------:|--------:|
 |---|`(200 OK) [{"id":1,"amount":"7"}, {"id":2,"amount":"8"}]`| --- |
 
-## Actualiza parcialmente la información de un cliente `PATCH /customers/{id}`
+## Actualizar parcialmente la información de un cliente `PATCH /customers/{id}`
 
 Ejemplo: `PATCH /customers/1 {Calle Madrid}`
 > Actualizar la dirección de un cliente.
