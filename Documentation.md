@@ -54,7 +54,7 @@ Ejemplo: `PATCH /customers/1 {Calle Madrid}`
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no existe `{"error":"CustomerIdNotFoundException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"} ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
+|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no existe `{"error":"CustomerIdNotFoundException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"}|
 
 ## Consultar los pedidos de un cliente `GET /customers/{id}/orders`
 
@@ -71,4 +71,4 @@ Ejemplo: `DELETE /customers/1`
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`NO_CONTENT (204)`|`BAD REQUEST (400)` _id_ no existe {"error":"CustomerIdNotFoundException"} ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
+|---|`NO_CONTENT (204)`|`BAD REQUEST (400)` _id_ no válido `{"error":"CustomerIdInvalidException"}`|
