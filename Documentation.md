@@ -18,7 +18,7 @@ Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}`
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`name: String; address: String; (Optional) orderId: Int`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición `{"error"="BodyEmptyException"}` ;  _orderId_ no existe `{"error"="OrderIdNotFoundException"}` ; Valores erróneos `{"error"="CustomerInvalidException}` ; |
+|`name: String; address: String; (Optional) orderId: Int`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición `{"error"="BodyEmptyException"}` ;  _orderId_ no existe `{"error"="OrderIdNotFoundException"}` ; Valores erróneos `{"error"="CustomerInvalidException}`|
 
 
 ## Consultar un cliente `GET /customers/{id}`
