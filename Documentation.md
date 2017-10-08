@@ -13,11 +13,12 @@ Esta aplicación permitirá crear clientes y asociar sus pedidos correspondiente
 
 Ejemplo sin pedido: `POST /customers {Juan:Calle Francia}`
 
-Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}` > (Añade el pedido con _id_ 1 al cliente)
+Ejemplo con pedido: `POST /customers {Juan:Calle Francia:1}` 
+> (Añade el pedido con _id_ 1 al cliente)
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`name: String; address: String; (Optional) orderId: Int`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición: `{"error"="BodyEmptyException"}` ;  _orderId_ no existe: `{"error"="OrderIdNotFoundException"}` ; Valores erróneos: `{"error"="CustomerInvalidException}` ; |
+|`name: String; address: String; (Optional) orderId: Int`|`CREATED (201)`|`BAD REQUEST (400)` Sin cuerpo de la petición `{"error"="BodyEmptyException"}` ;  _orderId_ no existe `{"error"="OrderIdNotFoundException"}` ; Valores erróneos `{"error"="CustomerInvalidException}` ; |
 
 
 ## Consultar un cliente `GET /customers/{id}`
@@ -50,11 +51,11 @@ Ejemplo: `GET /orders`
 ## Actualiza parcialmente la información de un cliente `PATCH /customers/{id}`
 
 Ejemplo: `PATCH /customers/1 {Calle Madrid}`
-> Actualiza la dirección de un cliente.
+> Actualizar la dirección de un cliente.
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no existe `{"error":"CustomerIdNotFoundException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"}|
+|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no válido `{"error":"CustomerIdInvalidException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"}`|
 
 ## Consultar los pedidos de un cliente `GET /customers/{id}/orders`
 
@@ -63,7 +64,7 @@ Ejemplo: `GET /customers/1/orders`
 
 |Parámetros | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|---|`OK (200) {"pedidos":[1,2,4]}`|`BAD REQUEST (400)` _id_ no existe {"error":"CustomerIdNotFoundException"} ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
+|---|`OK (200) {"pedidos":[1,2,4]}`|`BAD REQUEST (400)` _id_ no existe `{"error":"CustomerIdNotFoundException"}` ; _id_ no válido `{"error":"CustomerIdInvalidException"}`|
 
 ## Borrar un cliente `DELETE /customers/{id}`
 
