@@ -55,7 +55,7 @@ Ejemplo: `PATCH /customers/1 {Calle Madrid}`
 
 |Entrada | Respuesta | Respuestas erróneas|
 |:-------|:---------:|--------:|
-|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no válido `{"error":"CustomerIdInvalidException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"}`|
+|`address: String`|`OK (200) {"id":1,"name":"Paco","address":"Calle Madrid"}`|`BAD REQUEST (400)` _id_ no válido `{"error":"CustomerIdInvalidException"}`; Sin cuerpo en la petición `{"error":"BodyEmptyException"}` ; Valores erróneos `{"error"="CustomerInvalidException}`|
 
 ## Consultar los pedidos de un cliente `GET /customers/{id}/orders`
 
